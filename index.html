@@ -5,53 +5,165 @@
   <title>AI Incident Report</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    body {
-      font-family: Arial, sans-serif;
+    /* GLOBAL FIX: Prevents horizontal shifting */
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden; /* Locks the screen horizontally */
       margin: 0;
       padding: 0;
+    }
+
+    body {
       background: #ffffff;
-      color: #111;
+      color: #1A1A1A;
+      text-transform: uppercase;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Inter", Arial, sans-serif;
+      opacity: 0;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .top-header {
+      width: 100%;
+      background: #1A1A1A;
+      color: #d0d0d0;
+      font-size: 11px;
+      padding: 14px 20px;
+      letter-spacing: 2px;
     }
 
     .container {
       max-width: 850px;
+      width: 100%; /* Ensures it stays within screen bounds */
       margin: 0 auto;
-      padding: 80px 20px;
+      padding: 80px 20px 60px 20px;
+      flex: 1;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 400;
+      color: #888;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+      margin-left: 2px;
     }
 
     h1 {
-      font-size: 44px;
+      font-size: 42px;
       margin-bottom: 10px;
+      color: #1A1A1A;
+      font-weight: 600;
+      letter-spacing: 0.05em;
     }
 
     h2 {
-      font-size: 18px;
-      font-weight: normal;
-      color: #555;
+      font-size: 17.5px;
+      font-weight: 400;
+      color: #555555;
       margin-bottom: 50px;
+      line-height: 1.5;
+    }
+
+    .rule {
+      width: 100%;
+      height: 1px;
+      background: #eeeeee;
+      margin: 18px 0;
+    }
+
+    .button-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #666;
+      margin-bottom: 6px;
+      letter-spacing: 0.16em;
+    }
+
+    .button-group {
+      margin-top: 10px;
     }
 
     .button {
       display: inline-block;
-      padding: 14px 22px;
-      margin: 10px 10px 10px 0;
-      background-color: black;
+      padding: 18px 22px;
+      margin: 10px 0; /* Removed right margin to prevent edge-pushing */
+      background-color: #1A1A1A;
       color: white;
       text-decoration: none;
-      border-radius: 6px;
-      font-size: 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      letter-spacing: 0.05em;
+      border: 2px solid transparent; /* Keeps sizing consistent with secondary */
+    }
+
+    .button::after {
+      content: " →";
+    }
+
+    .button:hover {
+      background-color: #333333;
+      transform: translateY(-1px);
     }
 
     .button.secondary {
-      background-color: #444;
+      background-color: transparent;
+      color: #1A1A1A;
+      border: 2px solid #1A1A1A;
     }
 
-    .box {
-      background: #f7f7f7;
-      padding: 20px;
-      border-radius: 8px;
+    .button.secondary:hover {
+      background-color: #f4f4f4;
+    }
+
+    .text-block {
       margin-top: 40px;
+    }
+
+    .text-block p {
+      font-size: 10px;
+      line-height: 1.6;
+      color: #555555;
+      margin: 0 0 12px 0;
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .footer-rule {
+      width: 100%;
+      height: 1px;
+      background: #eeeeee;
+      margin-top: 40px;
+    }
+
+    .footer-line {
+      width: 100%;
+      height: 1px;
+      background: #1A1A1A;
+      margin-top: auto;
+    }
+
+    .footer {
+      width: 100%;
+      color: #888;
+      font-size: 9px;
+      padding: 18px 20px 24px 20px;
+      letter-spacing: 1px;
+      text-align: left;
     }
 
     @media (max-width: 768px) {
@@ -71,40 +183,56 @@
 
 <body>
 
+<div class="top-header">
+  ETHICAL AI REPORT
+</div>
+
 <div class="container">
 
-  <!-- HEADER -->
-  <h1>AI Incident Report</h1>
+  <div class="section-label">01. PUBLIC PORTAL</div>
 
-  <h2>A public incident reporting system for real-world interactions with agentic AI systems.</h2>
+  <h1>AI INCIDENT REPORT</h1>
 
-  <!-- BUTTONS -->
-  <div>
+  <h2>A PUBLIC INCIDENT REPORTING SYSTEM FOR REAL-WORLD INTERACTIONS WITH AGENTIC AI SYSTEMS.</h2>
+
+  <div class="rule"></div>
+
+  <div class="button-group">
+    <div class="button-label">SUBMISSION ACCESS</div>
     <a class="button" href="https://YOUR_GOOGLE_FORM_LINK_HERE" target="_blank">
-      Submit AI Incident Report
+      SUBMIT AI INCIDENT REPORT
     </a>
+  </div>
 
+  <div class="button-group">
+    <div class="button-label">DATA ACCESS</div>
     <a class="button secondary" href="https://YOUR_RESEARCH_ACCESS_LINK_HERE" target="_blank">
-      Researcher Dataset Access
+      RESEARCHER DATASET ACCESS
     </a>
   </div>
 
-  <!-- PURPOSE BOX -->
-  <div class="box">
-    <strong>Purpose</strong>
+  <div class="rule"></div>
+
+  <div class="text-block">
+
     <p>
-      This platform collects anonymized reports of real-world experiences with AI systems in order to support sociological and ethical research into AI harms, failures, and unintended consequences. This research contributes to ongoing efforts to identify and address real-world harms in AI and agentic systems.
+      THIS PLATFORM COLLECTS ANONYMIZED REPORTS OF REAL-WORLD EXPERIENCES WITH AI SYSTEMS IN ORDER TO SUPPORT SOCIOLOGICAL AND ETHICAL RESEARCH INTO AI HARMS, FAILURES, AND UNINTENDED CONSEQUENCES.
     </p>
+
+    <p>
+      REPORTS ARE STORED IN A STRUCTURED DATASET ACCESSIBLE FOR SOCIOLOGICAL AND AI ETHICS RESEARCH. THIS RESEARCH CONTRIBUTES TO ONGOING EFFORTS TO IDENTIFY AND ADDRESS REAL-WORLD HARMS IN AI AND AGENTIC SYSTEMS.
+    </p>
+
   </div>
 
-  <!-- DATA USE BOX -->
-  <div class="box">
-    <strong>Data Use</strong>
-    <p>
-      Reports are stored in a structured dataset accessible for sociological and AI ethics research.
-    </p>
-  </div>
+  <div class="footer-rule"></div>
 
+</div>
+
+<div class="footer-line"></div>
+
+<div class="footer">
+  ETHICAL AI REPORT • AI INCIDENT REPORT
 </div>
 
 </body>
